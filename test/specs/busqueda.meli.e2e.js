@@ -1,6 +1,6 @@
 describe('Búsqueda de productos en Mercado Libre', () => {
     it('deberia mostrar productos del tipo laptop en la salida', async () => {
-        await browser.url('https://www.mercadolibre.cl');
+        await browser.url('mercadolibre.cl');
         const searchInput = await $('#cb1-edit');
 
         const searchButton = await $('//form[contains(@class, "nav-search")]//button');

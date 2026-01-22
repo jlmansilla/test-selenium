@@ -51,7 +51,8 @@ exports.config = {
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        browserName: 'chrome'
+        browserName: 'chrome',
+        
     }],
 
     //
@@ -124,8 +125,17 @@ exports.config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['spec'],
-
+    reporters: [['allure', {
+        outputDir: 'allure-results',
+        disableWebdriverStepsReporting: true,
+        disableWebdriverScreenshotsReporting: true,
+        addConsoleLogs: true, // Attach console logs to reports
+        reportedEnvironmentVars: {
+            'NODE_VERSION': process.version,
+            'BROWSER': 'chrome'
+        }
+    }]],
+        
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
     mochaOpts: {
